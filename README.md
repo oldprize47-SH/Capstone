@@ -7,6 +7,15 @@
 
 2026년 한동대학교 졸업연구에서 전세인과 함께 저가형 무인기의 입사각을 제어하는 방법을 연구했습니다. 유도기법은 2차원 모의실험으로 평가했습니다. 실제 기체에서는 자세제어기의 동작을 확인하기 위해 기체가 지상에서도 회전할 수 있는 시험 프레임을 제작했습니다.
 
+<p align="center">
+  <img src="docs/results/test-rig.jpg" width="39%" alt="기체를 장착한 시험 프레임">
+  <img src="docs/results/airframe.jpg" width="38%" alt="자세제어 시연 영상의 한 장면">
+</p>
+
+<p align="center">
+  <sub>기체를 장착한 시험 프레임과 졸업 발표 당시 자세제어 시연 장면</sub>
+</p>
+
 ### 프로젝트 구성과 역할
 
 | 담당 | 수행 내용 |
@@ -40,7 +49,7 @@
 <details>
 <summary>연구 구상 자료</summary>
 
-[AI로 생성한 개념도](docs/goals/goal.png) / [초기 시험 계획](docs/flowcharts/capstone.png) / [벡터 파일](docs/flowcharts/capstone.svg)
+[초기 시험 계획](docs/flowcharts/capstone.png) / [벡터 파일](docs/flowcharts/capstone.svg)
 
 초기 계획에는 실물과 모델의 응답 비교가 포함돼 있었습니다. 실제 시험에서 확인한 내용은 위 결과 표에 정리했습니다.
 
@@ -52,6 +61,15 @@
 ## English
 
 Se-In Jeon and I studied impact-angle control for a low-cost UAV in our 2026 capstone project at Handong Global University. We evaluated the guidance method in a two-dimensional simulation. To test attitude control on the ground, we mounted the aircraft on a rotating rig.
+
+<p align="center">
+  <img src="docs/results/test-rig.jpg" width="39%" alt="Ground rig">
+  <img src="docs/results/airframe.jpg" width="38%" alt="Attitude control demonstration">
+</p>
+
+<p align="center">
+  <sub>Ground test rig and a frame from the attitude control demonstration.</sub>
+</p>
 
 ### Responsibilities
 
@@ -86,7 +104,7 @@ Professor Won-Sang Ra supervised the research. We used AI coding tools during im
 <details>
 <summary>Planning materials</summary>
 
-[AI-generated concept image](docs/goals/goal.png) / [Initial test plan](docs/flowcharts/capstone.png) / [SVG](docs/flowcharts/capstone.svg)
+[Initial test plan](docs/flowcharts/capstone.png) / [SVG](docs/flowcharts/capstone.svg)
 
 The plan included comparing measured and simulated responses. The results table above describes the completed tests.
 
