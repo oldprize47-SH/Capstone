@@ -53,13 +53,9 @@
 
 ### 자세 복원 시연
 
-<p align="center">
-  <a href="docs/results/attitude-demo.mp4"><picture><source media="(prefers-reduced-motion: no-preference)" srcset="docs/results/attitude-demo.webp"><img width="472" src="docs/results/attitude-demo.jpg" alt="두 차례의 지상 시험에서 서로 반대쪽으로 기울어진 기체가 기준 자세로 돌아오는 모습"></picture></a>
-</p>
+기체를 왼쪽과 오른쪽으로 기울인 두 차례의 시험을 나란히 담았습니다. 실제 속도로 재생한 뒤 자세를 되찾는 구간을 0.25배속으로 다시 보여 줍니다.
 
-서로 반대 방향으로 기울인 두 번의 시험을 나란히 배치했습니다. 먼저 실제 속도로 보여 주고, 자세가 돌아오는 구간을 0.25배속으로 다시 보여 줍니다.
-
-[시연 영상 내려받기 (MP4, 9초)](https://raw.githubusercontent.com/oldprize47-SH/Capstone/main/docs/results/attitude-demo.mp4)
+https://github.com/user-attachments/assets/e3775373-ef01-43c2-afa7-c5b541a93f1c
 
 통신 장비 고장으로 실물 응답 곡선은 기록하지 못했습니다. 입사각 유도부터 모터 출력까지 연결한 비행시험은 진행하지 않았습니다.
 
@@ -112,7 +108,7 @@ I positioned the rotation axis at the aircraft’s center of mass and allowed cl
   <img src="docs/results/airframe.jpg" width="46%" alt="The airframe during the ground demonstration">
 </p>
 
-I implemented the controllers in a PX4 module and connected the inertial sensor inputs to the motor outputs. We demonstrated attitude recovery on the rig. The [video](#자세-복원-시연) shows two separate trials side by side at normal speed, followed by a quarter-speed replay. [Download the MP4](https://raw.githubusercontent.com/oldprize47-SH/Capstone/main/docs/results/attitude-demo.mp4). A communication equipment failure prevented us from recording a hardware response curve. We did not conduct an integrated guidance and control flight test.
+I implemented the controllers in a PX4 module and connected the inertial sensor inputs to the motor outputs. We demonstrated attitude recovery on the rig. The [video](#자세-복원-시연) shows two separate trials side by side at normal speed, followed by a quarter-speed replay. A communication equipment failure prevented us from recording a hardware response curve. We did not conduct an integrated guidance and control flight test.
 
 ### Responsibilities
 
