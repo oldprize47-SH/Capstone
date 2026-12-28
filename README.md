@@ -55,9 +55,9 @@
 
 ### 초기 자세 유지 시연
 
-기체를 왼쪽과 오른쪽으로 각각 기울인 상태에서 제어를 시작했습니다. 두 시험 모두 **손을 뗀 뒤에도 기체가 처음의 기울기를 유지했습니다.** 두 영상을 실제 속도로 나란히 보여 줍니다.
+제어를 시작할 때 기체를 세 가지 자세로 놓고 시험했습니다. 가운데 영상에서는 호버링을 위해 기체를 수직에 가깝게 세웠고, 양옆 영상에서는 왼쪽과 오른쪽으로 각각 기울였습니다. **세 번 모두 기체는 처음 자세를 유지했습니다.**
 
-https://github.com/user-attachments/assets/244a4a25-a951-4d66-b88a-b642a10f06dc
+https://github.com/user-attachments/assets/f1d0d1eb-cd08-4e2d-8b8e-1724ce8618cb
 
 통신 장비 고장으로 실물 응답 곡선은 기록하지 못했습니다. 입사각 유도부터 모터 출력까지 연결한 비행시험은 진행하지 않았습니다.
 
@@ -110,7 +110,7 @@ I positioned the rotation axis at the aircraft’s center of mass and allowed cl
   <img src="docs/results/airframe.jpg" width="46%" alt="The airframe during the ground demonstration">
 </p>
 
-I implemented the controllers in a PX4 module and connected the inertial sensor inputs to the motor outputs. At the start of each trial, the controller recorded the aircraft’s orientation and used it as the reference. In the [two trials shown side by side](#초기-자세-유지-시연), we held the aircraft at a slight tilt to the left or right. It maintained that tilt after we let go. Both clips play at normal speed. A communication equipment failure prevented us from recording a hardware response curve. We did not conduct an integrated guidance and control flight test.
+I implemented the controllers in a PX4 module and connected the inertial sensor inputs to the motor outputs. At the start of each trial, the controller recorded the aircraft’s orientation and used it as the reference. The [three ground tests](#초기-자세-유지-시연) show the aircraft holding its initial attitude on the rig. In the center clip, the aircraft is nearly upright, the target attitude for hover. In the other two, it holds the initial left or right tilt after we let go. A communication equipment failure prevented us from recording a hardware response curve. We did not conduct an integrated guidance and control flight test.
 
 ### Responsibilities
 
