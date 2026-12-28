@@ -11,7 +11,7 @@
 
 이 기법을 적용할 기체의 동역학 모델을 만들고, 자세제어기를 PX4에서 실행되는 모듈로 구현했습니다. 지상에서 기체가 기준 자세로 돌아오는지 확인하기 위해 시험 프레임도 직접 설계하고 제작했습니다.
 
-[유도기법](#복합-유도기법)　[자세제어](#기체-모델링과-자세제어)　[시험 장치](#시험-프레임-설계)　[논문](#관련-학술-기록)
+[유도기법](#복합-유도기법)　[자세제어](#기체-모델링과-자세제어)　[시험 장치](#시험-프레임-설계)　[시연 영상](#자세-복원-시연)　[논문](#관련-학술-기록)
 
 <a id="자료-읽는-순서"></a><a id="결과와-확인-범위"></a>
 
@@ -50,6 +50,16 @@
 <a href="docs/results/test-rig.jpg"><picture><source media="(max-width: 700px)" srcset="docs/results/frame-mobile.png"><img src="docs/results/frame.png" width="100%" alt="박상헌이 설계한 자세제어 시험 프레임의 초기 도면과 실제 기체를 장착한 모습"></picture></a>
 
 관성센서의 측정값을 바탕으로 자세제어기가 각 모터의 출력을 조절하도록 했습니다. 졸업 발표에서는 프레임에 장착한 기체를 기울인 뒤 **기준 자세로 복원되는 동작**을 시연했습니다.
+
+### 자세 복원 시연
+
+<p align="center">
+  <a href="docs/results/attitude-demo.mp4"><picture><source media="(prefers-reduced-motion: no-preference)" srcset="docs/results/attitude-demo.webp"><img width="472" src="docs/results/attitude-demo.jpg" alt="두 차례의 지상 시험에서 서로 반대쪽으로 기울어진 기체가 기준 자세로 돌아오는 모습"></picture></a>
+</p>
+
+서로 반대 방향으로 기울인 두 번의 시험을 나란히 배치했습니다. 먼저 실제 속도로 보여 주고, 자세가 돌아오는 구간을 0.25배속으로 다시 보여 줍니다.
+
+[시연 영상 내려받기 (MP4, 9초)](https://raw.githubusercontent.com/oldprize47-SH/Capstone/main/docs/results/attitude-demo.mp4)
 
 통신 장비 고장으로 실물 응답 곡선은 기록하지 못했습니다. 입사각 유도부터 모터 출력까지 연결한 비행시험은 진행하지 않았습니다.
 
@@ -102,7 +112,7 @@ I positioned the rotation axis at the aircraft’s center of mass and allowed cl
   <img src="docs/results/airframe.jpg" width="46%" alt="The airframe during the ground demonstration">
 </p>
 
-I implemented the controllers in a PX4 module and connected the inertial sensor inputs to the motor outputs. We demonstrated attitude recovery on the rig. A communication equipment failure prevented us from recording a hardware response curve. We did not conduct an integrated guidance and control flight test.
+I implemented the controllers in a PX4 module and connected the inertial sensor inputs to the motor outputs. We demonstrated attitude recovery on the rig. The [video](#자세-복원-시연) shows two separate trials side by side at normal speed, followed by a quarter-speed replay. [Download the MP4](https://raw.githubusercontent.com/oldprize47-SH/Capstone/main/docs/results/attitude-demo.mp4). A communication equipment failure prevented us from recording a hardware response curve. We did not conduct an integrated guidance and control flight test.
 
 ### Responsibilities
 
