@@ -9,9 +9,9 @@
 
 <a href="docs/results/airframe.jpg"><picture><source media="(max-width: 700px)" srcset="docs/results/prototype-mobile.png"><img src="docs/results/prototype.png" width="100%" alt="팀에서 제작한 무인기 시제품의 전체 형상과 자세제어 시험 장면"></picture></a>
 
-이 기법을 적용할 기체의 동역학 모델을 만들고, 자세제어기를 PX4에서 실행되는 모듈로 구현했습니다. 지상에서 기체가 기준 자세로 돌아오는지 확인하기 위해 시험 프레임도 직접 설계하고 제작했습니다.
+이 기법을 적용할 기체의 동역학 모델을 만들고, 호버링을 위한 자세제어기를 PX4에서 실행되는 모듈로 구현했습니다. 기체가 제어를 시작할 때의 자세를 유지하는지 지상에서 확인할 수 있도록 시험 프레임도 직접 설계하고 제작했습니다.
 
-[유도기법](#복합-유도기법)　[자세제어](#기체-모델링과-자세제어)　[시험 장치](#시험-프레임-설계)　[시연 영상](#자세-복원-시연)　[논문](#관련-학술-기록)
+[유도기법](#복합-유도기법)　[자세제어](#기체-모델링과-자세제어)　[시험 장치](#시험-프레임-설계)　[시연 영상](#초기-자세-유지-시연)　[논문](#관련-학술-기록)
 
 <a id="자료-읽는-순서"></a><a id="결과와-확인-범위"></a>
 
@@ -49,13 +49,15 @@
 
 <a href="docs/results/test-rig.jpg"><picture><source media="(max-width: 700px)" srcset="docs/results/frame-mobile.png"><img src="docs/results/frame.png" width="100%" alt="박상헌이 설계한 자세제어 시험 프레임의 초기 도면과 실제 기체를 장착한 모습"></picture></a>
 
-관성센서의 측정값을 바탕으로 자세제어기가 각 모터의 출력을 조절하도록 했습니다. 졸업 발표에서는 프레임에 장착한 기체를 기울인 뒤 **기준 자세로 복원되는 동작**을 시연했습니다.
+제어를 시작할 때 관성센서로 읽은 기체의 자세를 기준으로 저장했습니다. 이후 자세제어기가 현재 자세와 기준 자세의 차이를 바탕으로 각 모터의 출력을 조절하도록 했습니다.
 
-### 자세 복원 시연
+<a id="자세-복원-시연"></a>
 
-기체를 왼쪽과 오른쪽으로 기울인 두 차례의 시험을 나란히 담았습니다. 실제 속도로 재생한 뒤 자세를 되찾는 구간을 0.25배속으로 다시 보여 줍니다.
+### 초기 자세 유지 시연
 
-https://github.com/user-attachments/assets/e3775373-ef01-43c2-afa7-c5b541a93f1c
+기체를 왼쪽과 오른쪽으로 각각 기울인 상태에서 제어를 시작했습니다. 두 시험 모두 **손을 뗀 뒤에도 기체가 처음의 기울기를 유지했습니다.** 두 영상을 실제 속도로 나란히 보여 줍니다.
+
+https://github.com/user-attachments/assets/244a4a25-a951-4d66-b88a-b642a10f06dc
 
 통신 장비 고장으로 실물 응답 곡선은 기록하지 못했습니다. 입사각 유도부터 모터 출력까지 연결한 비행시험은 진행하지 않았습니다.
 
@@ -108,7 +110,7 @@ I positioned the rotation axis at the aircraft’s center of mass and allowed cl
   <img src="docs/results/airframe.jpg" width="46%" alt="The airframe during the ground demonstration">
 </p>
 
-I implemented the controllers in a PX4 module and connected the inertial sensor inputs to the motor outputs. We demonstrated attitude recovery on the rig. The [video](#자세-복원-시연) shows two separate trials side by side at normal speed, followed by a quarter-speed replay. A communication equipment failure prevented us from recording a hardware response curve. We did not conduct an integrated guidance and control flight test.
+I implemented the controllers in a PX4 module and connected the inertial sensor inputs to the motor outputs. At the start of each trial, the controller recorded the aircraft’s orientation and used it as the reference. In the [two trials shown side by side](#초기-자세-유지-시연), we held the aircraft at a slight tilt to the left or right. It maintained that tilt after we let go. Both clips play at normal speed. A communication equipment failure prevented us from recording a hardware response curve. We did not conduct an integrated guidance and control flight test.
 
 ### Responsibilities
 
