@@ -9,7 +9,7 @@
 
 <a href="docs/results/airframe.jpg"><picture><source media="(max-width: 700px)" srcset="docs/results/prototype-mobile.png"><img src="docs/results/prototype.png" width="100%" alt="팀에서 제작한 무인기 시제품의 전체 형상과 자세제어 시험 장면"></picture></a>
 
-이 기법을 적용할 기체의 동역학 모델을 만들고, 호버링을 위한 자세제어기를 PX4에서 실행되는 모듈로 구현했습니다. 기체가 제어를 시작할 때의 자세를 유지하는지 지상에서 확인할 수 있도록 시험 프레임도 직접 설계하고 제작했습니다.
+이 기법을 적용할 기체의 운동방정식을 정리한 뒤, 팀원과 함께 설계한 호버링 자세제어기를 PX4 모듈로 구현했습니다. 기체가 제어를 시작할 때의 자세를 유지하는지 지상에서 확인할 수 있도록 시험 프레임도 직접 설계하고 제작했습니다.
 
 [유도기법](#복합-유도기법)　[자세제어](#기체-모델링과-자세제어)　[시험 장치](#시험-프레임-설계)　[시연 영상](#초기-자세-유지-시연)　[논문](#관련-학술-기록)
 
@@ -32,7 +32,7 @@
 
 ## 기체 모델링과 자세제어
 
-기체 형상과 모터 배치를 반영해 MATLAB과 Simulink로 **6자유도 비선형 동역학 모델**을 만들었습니다. 팀원과 함께 호버링 상태에서 피치축과 요축의 PD 자세제어기를 설계하고, 모델에 1°의 계단 명령을 입력해 응답을 확인했습니다. 시뮬레이션에서 명령값의 90%에 도달하기까지 0.19초가 걸렸습니다.
+기체 형상과 모터 배치를 반영해 **6자유도 운동방정식**을 정리했습니다. 전세인이 이 식을 바탕으로 MATLAB과 Simulink에서 비선형 동역학 모델을 구현했습니다. 팀원과 함께 호버링 상태에서 피치축과 요축의 PD 자세제어기를 설계하고, 모델에 1°의 계단 명령을 입력해 응답을 확인했습니다. 시뮬레이션에서 명령값의 90%에 도달하기까지 0.19초가 걸렸습니다.
 
 <details>
 <summary>자세제어 시뮬레이션 그래프 보기</summary>
@@ -63,8 +63,8 @@ https://github.com/user-attachments/assets/f1d0d1eb-cd08-4e2d-8b8e-1724ce8618cb
 
 ## 프로젝트 구성과 역할
 
-- **박상헌**　6자유도 모델링, PX4 모듈 구현, 센서와 모터 연동, 시험 프레임 설계 및 제작
-- **전세인**　기체 형상 설계, 3D 프린팅을 통한 기체 제작
+- **박상헌**　6자유도 운동방정식 정리, PX4 모듈 구현, 센서와 모터 연동, 시험 프레임 설계 및 제작
+- **전세인**　MATLAB과 Simulink 동역학 모델 구현, 기체 형상 설계, 3D 프린팅을 통한 기체 제작
 - **공동**　복합 유도기법과 PD 자세제어기 설계, 모터 추력 측정, 지상 시험, 논문 집필
 
 ## 관련 학술 기록
@@ -97,7 +97,7 @@ Se-In Jeon and I studied how to control the direction from which a UAV approache
 
 **Guidance simulation.** We chose the turn radius and the transition distance with inertial sensor bias in mind. In a two-dimensional simulation with a desired terminal heading of −60°, the absolute heading error was 0.47° without bias and 1.47° in the most adverse of eight bias combinations. [Simulated trajectories](docs/results/trajectory.png)
 
-**Attitude simulation.** I modeled the airframe and motor layout in MATLAB and Simulink. We designed pitch and yaw PD controllers near hover. In the nonlinear six-degree-of-freedom simulation, the response reached 90% of a 1° step command in 0.19 seconds. [Simulation plots](docs/results/attitude-response.png)
+**Attitude simulation.** I worked out the equations of motion from the airframe geometry and motor layout. Se-In Jeon implemented the model in MATLAB and Simulink. We designed pitch and yaw PD controllers near hover. In the nonlinear six-degree-of-freedom simulation, the response reached 90% of a 1° step command in 0.19 seconds. [Simulation plots](docs/results/attitude-response.png)
 
 <a id="reading-the-research-record"></a>
 
@@ -116,8 +116,8 @@ I implemented the controllers in a PX4 module and connected the inertial sensor 
 
 | Contributor | Work |
 |---|---|
-| **Sang-Heon Park** | Nonlinear dynamics model, PX4 module, sensor and motor integration, rig design and fabrication |
-| Se-In Jeon | Airframe design and 3D printing |
+| **Sang-Heon Park** | Equations of motion for the six-degree-of-freedom model, PX4 module, sensor and motor integration, rig design and fabrication |
+| Se-In Jeon | Dynamics simulation in MATLAB and Simulink, airframe design and 3D printing |
 | Joint work | Guidance design, thrust measurements, PD controller design, ground tests and both manuscripts |
 
 ### Publications
